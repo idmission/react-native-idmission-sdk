@@ -1,0 +1,22 @@
+#!/bin/sh
+# After a commit that changes a wrapper docs page (Android-React-Wrapper-2.html, iOS-React-Wrapper-2.html)
+# or the wrapper version (package.json), rebuild the upload folders with scripts/docs-package.sh.
+# Upload build/docs/<folder>/ afterwards. See scripts/docs_manifest/README.md.
+#
+# Turn on once per clone:  git config core.hooksPath scripts/git-hooks
+# Skip it for one commit:  SKIP_DOCS_PACKAGE=1 git commit ...
+
+[ -n "$SKIP_DOCS_PACKAGE" ] && exit 0
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+docs_changed=$(git diff-tree --no-commit-id --name-only -r --root HEAD -- Android-React-Wrapper-2.html iOS-React-Wrapper-2.html)
+version_changed=$(git diff-tree -p --no-commit-id --root HEAD -- package.json | grep -E '^[-+][[:space:]]*"version":')
+[ -z "$docs_changed" ] && [ -z "$version_changed" ] && exit 0
+
+echo "Wrapper docs changed: running scripts/docs-package.sh ..."
+if scripts/docs-package.sh; then
+    echo "Ready to upload: build/docs/Android-React-Wrapper-2/ and build/docs/iOS-React-Wrapper-2/"
+else
+    echo "warning: docs-package.sh failed; the commit is kept. Run scripts/docs-package.sh by hand." >&2
+fi
+exit 0
