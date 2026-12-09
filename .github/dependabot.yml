@@ -1,61 +1,122 @@
 # Dependabot version updates for this public SDK sample.
 # Minor/patch bumps are grouped into one weekly PR per manifest. Major
-# upgrades of React Native / Expo / React are ignored here: they have to be
+# versions of every package are skipped (they need code/build changes), and
+# React Native / Expo / React minor upgrades are ignored too: they have to be
 # done together as a planned upgrade, not as single-package PRs.
 # Security updates (Settings > Code security) are independent of this file.
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types: ["minor", "patch"]
-    ignore:
-      - dependency-name: "react-native"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "@react-native/*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "expo"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "expo-*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "@expo/*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "react"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-  - package-ecosystem: "npm"
-    directory: "/example"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types: ["minor", "patch"]
-    ignore:
-      - dependency-name: "react-native"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "@react-native/*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "expo"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "expo-*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "@expo/*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "react"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-  - package-ecosystem: "bundler"
-    directory: "/example"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types: ["minor", "patch"]
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 5
+  groups:
+    minor-and-patch:
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: "*"
+    update-types:
+    - version-update:semver-major
+  - dependency-name: react-native
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: "@react-native/*"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: expo
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: expo-*
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: "@expo/*"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react-dom
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react-test-renderer
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: "@types/react-test-renderer"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+- package-ecosystem: npm
+  directory: "/example"
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 5
+  groups:
+    minor-and-patch:
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: "*"
+    update-types:
+    - version-update:semver-major
+  - dependency-name: react-native
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: "@react-native/*"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: expo
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: expo-*
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: "@expo/*"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react-dom
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react-test-renderer
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: "@types/react-test-renderer"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+- package-ecosystem: bundler
+  directory: "/example"
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 5
+  groups:
+    minor-and-patch:
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: "*"
+    update-types:
+    - version-update:semver-major
