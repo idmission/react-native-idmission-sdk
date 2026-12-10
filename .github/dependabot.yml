@@ -1,18 +1,27 @@
 # Dependabot version updates for this public SDK sample.
-# Minor/patch bumps are grouped into one weekly PR per manifest. Major
+# Security fixes: all open alerts in a manifest come as ONE grouped PR
+# (needs Settings > Code security > Dependabot security updates = on).
+# Version updates: minor/patch bumps grouped into one weekly PR per manifest. Major
 # versions of every package are skipped (they need code/build changes), and
 # React Native / Expo / React minor upgrades are ignored too: they have to be
 # done together as a planned upgrade, not as single-package PRs.
-# Security updates (Settings > Code security) are independent of this file.
+# react-native-screens >= 4.26 needs React Native's newer codegen (React.ComponentRef
+# in its specs); stay on 4.25.x until the planned React Native upgrade.
 version: 2
 updates:
 - package-ecosystem: npm
   directory: "/"
   schedule:
     interval: weekly
+    day: monday
   open-pull-requests-limit: 5
   groups:
+    security-fixes:
+      applies-to: security-updates
+      patterns:
+      - "*"
     minor-and-patch:
+      applies-to: version-updates
       update-types:
       - minor
       - patch
@@ -53,6 +62,10 @@ updates:
     - version-update:semver-major
     - version-update:semver-minor
   - dependency-name: "@types/react-test-renderer"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react-native-screens
     update-types:
     - version-update:semver-major
     - version-update:semver-minor
@@ -60,9 +73,15 @@ updates:
   directory: "/example"
   schedule:
     interval: weekly
+    day: monday
   open-pull-requests-limit: 5
   groups:
+    security-fixes:
+      applies-to: security-updates
+      patterns:
+      - "*"
     minor-and-patch:
+      applies-to: version-updates
       update-types:
       - minor
       - patch
@@ -103,6 +122,10 @@ updates:
     - version-update:semver-major
     - version-update:semver-minor
   - dependency-name: "@types/react-test-renderer"
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  - dependency-name: react-native-screens
     update-types:
     - version-update:semver-major
     - version-update:semver-minor
@@ -110,9 +133,15 @@ updates:
   directory: "/example"
   schedule:
     interval: weekly
+    day: monday
   open-pull-requests-limit: 5
   groups:
+    security-fixes:
+      applies-to: security-updates
+      patterns:
+      - "*"
     minor-and-patch:
+      applies-to: version-updates
       update-types:
       - minor
       - patch
