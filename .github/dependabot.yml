@@ -1,10 +1,11 @@
-# Dependabot version updates for this public SDK sample.
-# Security fixes: all open alerts in a manifest come as ONE grouped PR
-# (needs Settings > Code security > Dependabot security updates = on).
-# Version updates: minor/patch bumps grouped into one weekly PR per manifest. Major
-# versions of every package are skipped (they need code/build changes), and
-# React Native / Expo / React minor upgrades are ignored too: they have to be
-# done together as a planned upgrade, not as single-package PRs.
+# Dependabot for this public SDK sample: SECURITY UPDATES ONLY.
+# Security fixes: all open alerts in a manifest come as ONE grouped PR, raised after
+# the org's weekly security scan (needs Settings > Code security > Dependabot
+# security updates = on).
+# Version updates are turned off (open-pull-requests-limit: 0): routine
+# dependency upgrades are done manually as planned upgrades.
+# The ignore rules below still stop Dependabot from moving React Native / Expo /
+# React (and every package's major version) inside a PR.
 # react-native-screens >= 4.26 needs React Native's newer codegen (React.ComponentRef
 # in its specs); stay on 4.25.x until the planned React Native upgrade.
 version: 2
@@ -14,17 +15,12 @@ updates:
   schedule:
     interval: weekly
     day: monday
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 0
   groups:
     security-fixes:
       applies-to: security-updates
       patterns:
       - "*"
-    minor-and-patch:
-      applies-to: version-updates
-      update-types:
-      - minor
-      - patch
   ignore:
   - dependency-name: "*"
     update-types:
@@ -74,17 +70,12 @@ updates:
   schedule:
     interval: weekly
     day: monday
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 0
   groups:
     security-fixes:
       applies-to: security-updates
       patterns:
       - "*"
-    minor-and-patch:
-      applies-to: version-updates
-      update-types:
-      - minor
-      - patch
   ignore:
   - dependency-name: "*"
     update-types:
@@ -134,17 +125,12 @@ updates:
   schedule:
     interval: weekly
     day: monday
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 0
   groups:
     security-fixes:
       applies-to: security-updates
       patterns:
       - "*"
-    minor-and-patch:
-      applies-to: version-updates
-      update-types:
-      - minor
-      - patch
   ignore:
   - dependency-name: "*"
     update-types:
